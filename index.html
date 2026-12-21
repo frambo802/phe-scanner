@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd22e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://world.openfoodfacts.org; img-src 'self' blob: data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Phe scanner</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Phe scanner</h1>
+  <div id="finder">
+    <video id="video" playsinline muted hidden></video>
+    <svg id="bars" viewBox="0 0 220 90" aria-hidden="true"><path d="M8 5h5v80H8zM17 5h2v80h-2zM24 5h8v80h-8zM36 5h3v80h-3zM44 5h2v80h-2zM50 5h9v80h-9zM64 5h3v80h-3zM71 5h6v80h-6zM82 5h2v80h-2zM89 5h4v80h-4zM98 5h9v80h-9zM112 5h2v80h-2zM118 5h5v80h-5zM128 5h3v80h-3zM135 5h8v80h-8zM148 5h2v80h-2zM154 5h4v80h-4zM163 5h2v80h-2zM169 5h9v80h-9zM183 5h3v80h-3zM191 5h6v80h-6zM202 5h2v80h-2zM208 5h5v80h-5z"/></svg>
+  </div>
+  <div class="row">
+    <button id="scan" class="main">Scan a barcode</button>
+    <button id="torch" hidden>Light</button>
+  </div>
+  <form id="codeForm" class="row">
+    <input id="code" inputmode="numeric" autocomplete="off" aria-label="Barcode number" placeholder="Or type the number">
+    <button>Look up</button>
+  </form>
+  <label class="link" for="photo">Use a photo of the barcode</label>
+  <input id="photo" type="file" accept="image/*" class="sr">
+  <p id="status" role="status"></p>
+</header>
+
+<main>
+  <section id="card" hidden>
+    <h2 id="cardTitle" tabindex="-1">Check against the package</h2>
+    <p id="origin"></p>
+    <div id="warnings"></div>
+    <form id="food" autocomplete="off">
+      <div id="fields"></div>
+      <p id="estimate"></p>
+      <label class="check"><input type="checkbox" id="checked"> I compared these numbers with the package</label>
+      <label class="check"><input type="checkbox" id="inFlok"> Added to Flok</label>
+      <div class="row"><button class="main">Save food</button><button type="button" id="close">Close</button></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>My foods</h2>
+    <input id="search" type="search" aria-label="Search my foods" placeholder="Search my foods">
+    <ul id="list"></ul>
+    <p id="empty"></p>
+    <button id="blank">Add a food without a barcode</button>
+  </section>
+
+  <section>
+    <h2>Settings and backup</h2>
+    <label class="field" for="ratio"><span>Phe per gram of protein (mg)</span><input id="ratio" inputmode="decimal"></label>
+    <p>50 is a common rule of thumb. The real figure varies by food, so ask your clinic which one to use.</p>
+    <div class="row"><button id="export">Save a backup</button><label class="btn" for="import">Restore a backup</label></div>
+    <input id="import" type="file" accept="application/json,.json" class="sr">
+    <p>Foods are stored only in this phone’s browser. Clearing its data erases them, so save a backup now and then. A lookup sends the barcode number to Open Food Facts and nothing else you enter.</p>
+    <p>Phe figures here are estimates, not medical advice. Product data comes from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, which volunteers edit. This page isn’t connected to or endorsed by Flok.</p>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
